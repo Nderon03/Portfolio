@@ -139,4 +139,4 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .rv.in{opacity:1;transform:none}.rv.card.in{transition-delay:0s}
 .h{opacity:0;transform:translateY(20px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
 @keyframes up{to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.rv,.h{opacity:1;transform:none}.cur{animation:none}}@media(max-width:380px){.term{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.rv,.h{opacity:1;transform:none}.cur{animation:none}}@media(max-width:380px){.term{font-size:12px}.stats b{font-size:1.25rem}}
