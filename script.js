@@ -69,6 +69,19 @@
     }, { passive: true });
   }
 
+  // Reports: show four, the rest behind a button
+  var pp = d.getElementById('papers'), mb = d.getElementById('morep');
+  if (pp && mb) {
+    pp.classList.add('fold'); mb.hidden = false;
+    mb.addEventListener('click', function () {
+      var open = pp.classList.toggle('fold') === false;
+      mb.setAttribute('aria-expanded', open);
+      mb.textContent = open ? 'Show fewer reports' : 'Show all 7 reports';
+      if (open) pp.querySelectorAll('[data-extra]').forEach(function (el) { el.classList.add('in'); });
+      else pp.scrollIntoView({ block: 'start' });
+    });
+  }
+
   // Copy email
   var t = d.getElementById('toast');
   function say(m) { t.textContent = m; t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 2000); }
