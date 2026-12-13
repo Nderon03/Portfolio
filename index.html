@@ -29,7 +29,7 @@
 <a class="logo" href="#home">nderon<b>.</b>dev</a>
 <button class="burger" id="bg" aria-label="Toggle menu" aria-expanded="false" aria-controls="lk"><span></span><span></span><span></span></button>
 <ul class="links" id="lk">
-<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#matchday">Matchday</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="#home">Home</a></li><li><a href="#matchday">Matchday</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
 <li><a class="cvl" href="assets/CV_Nderon_Beqiri.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a></li>
 </ul></div></header>
 <main>
@@ -39,7 +39,7 @@
 <h1 class="h" style="--d:.15s">I build useful apps and <em>interactive</em> experiences.</h1>
 <p class="lead h" style="--d:.28s">I’m Nderon Beqiri, a Computer Science graduate from the University of Nottingham. I turn ideas into working software, from a full-stack football app to game AI and constraint solvers.</p>
 <div class="cta h" style="--d:.4s">
-<a class="btn p" href="#projects">Explore My Work <span aria-hidden="true">→</span></a>
+<a class="btn p" href="#matchday">Explore My Work <span aria-hidden="true">→</span></a>
 <a class="btn" href="assets/CV_Nderon_Beqiri.pdf" target="_blank" rel="noopener noreferrer">View CV</a></div>
 <div class="soc h" style="--d:.5s"><a href="https://github.com/Nderon03" target="_blank" rel="noopener noreferrer" aria-label="Nderon on GitHub">GitHub ↗</a><a href="https://www.linkedin.com/in/nderon-beqiri-362b8831a/" target="_blank" rel="noopener noreferrer" aria-label="Nderon on LinkedIn">LinkedIn ↗</a></div>
 </div>
@@ -55,14 +55,34 @@
 <span class="ln">9</span>};<span class="cur"></span></code></pre></div>
 </div>
 <div class="wrap stats h" style="--d:.6s">
-<a href="#projects"><b>8+</b><span>Projects built &amp; shipped ↓</span></a>
+<a href="#matchday"><b>3</b><span>Platforms from one codebase ↓</span></a>
+<a href="#matchday"><b>108</b><span>Automated tests in Matchday ↓</span></a>
 <a href="#reports"><b>9</b><span>Reports &amp; papers written ↓</span></a>
-<a href="#skills"><b>9</b><span>Programming languages ↓</span></a>
 <a href="#about"><b>2:1</b><span>BSc (Hons) Computer Science ↓</span></a></div>
 </section>
 
+<section id="matchday"><div class="wrap">
+<div class="sh rv"><span>01 /</span><h2>Matchday<i>()</i></h2></div>
+<article class="card md rv">
+<div class="thumb md-v"><video muted loop playsinline preload="none" poster="assets/matchday-poster.jpg" aria-label="Screen recording of the Matchday app: home countdown, session page, balancing and dragging teams, player card, medals, dream team and payments"><source src="assets/matchday.mp4" type="video/mp4"></video><button class="pp" type="button" aria-label="Play or pause Matchday video">▶</button></div>
+<div class="cb md-b"><div class="md-l">
+<div class="badges"><span class="badge">In development</span><span class="badge q">iOS · Android · Web</span></div>
+<h3>Matchday: your football, your squad, your stats</h3>
+<p>A football organisation and stats app for groups of friends who play 5&#8209;a&#8209;side up to 11&#8209;a&#8209;side. Hosts create sessions, players confirm in one tap, and the app builds balanced teams on a drag-and-drop tactical pitch. After the game it records scores and goals, runs Man of the Match votes, collects session fees and keeps career leaderboards.</p>
+<ul class="tags"><li>TypeScript</li><li>React Native</li><li>Expo</li><li>Supabase</li><li>PostgreSQL</li><li>Stripe</li></ul>
+<div class="acts"><a class="btn p" href="https://matchdayapp.org/" target="_blank" rel="noopener noreferrer">Visit matchdayapp.org <span aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/Nderon03/Matchday" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+</div>
+<ul class="md-h">
+<li><b>One codebase, three platforms.</b> Expo and React Native with strict TypeScript, running on iOS, Android and the web.</li>
+<li><b>Rules live in the database.</b> Supabase Postgres with Row Level Security. Attendance, scoring, voting and stats run in transactional SQL functions, so the client can’t tamper with results.</li>
+<li><b>Real payments.</b> Stripe Connect lets hosts take card, Apple Pay and Google Pay for each session.</li>
+<li><b>Tested.</b> 81 unit tests and 27 database tests that run the full match journey and its security rules against the real migrations.</li>
+</ul>
+</div></article>
+</div></section>
+
 <section id="about"><div class="wrap">
-<div class="sh rv"><span>01 /</span><h2>About<i>()</i></h2></div>
+<div class="sh rv"><span>02 /</span><h2>About<i>()</i></h2></div>
 <div class="about">
 <div class="rv"><p>I’m a Computer Science graduate who likes turning ideas into software people can actually use.</p>
 <p>My work ranges from a cross-platform football app to game AI, constraint solvers and database-backed web apps. I enjoy the full loop of designing, building, testing and writing it up.</p>
@@ -71,7 +91,7 @@
 </div></div></section>
 
 <section id="projects"><div class="wrap">
-<div class="sh rv"><span>02 /</span><h2>Projects<i>()</i></h2></div>
+<div class="sh rv"><span>03 /</span><h2>Projects<i>()</i></h2></div>
 <p class="sub rv" style="margin-top:0">// software projects</p>
 <div class="more">
 <article class="card rv"><div class="thumb"><video muted loop playsinline preload="none" poster="assets/project-2.png" aria-label="Connect 4 demo video"><source src="assets/connect4.mp4" type="video/mp4"></video><button class="pp" type="button" aria-label="Play or pause Connect 4 video">▶</button></div>
@@ -121,26 +141,6 @@
 <ul class="tags"><li>Linux</li><li>UFW / iptables</li><li>Snort</li><li>Penetration testing</li></ul>
 <div class="acts"><a class="btn" href="assets/Computer-Security-Report.pdf" target="_blank" rel="noopener noreferrer">Read report</a></div></article>
 </div>
-</div></section>
-
-<section id="matchday"><div class="wrap">
-<div class="sh rv"><span>03 /</span><h2>Matchday<i>()</i></h2></div>
-<article class="card md rv">
-<div class="thumb md-v"><video muted loop playsinline preload="none" poster="assets/matchday-poster.jpg" aria-label="Matchday app walkthrough video"><source src="assets/matchday.mp4" type="video/mp4"></video><button class="pp" type="button" aria-label="Play or pause Matchday video">▶</button></div>
-<div class="cb md-b"><div class="md-l">
-<div class="badges"><span class="badge">In development</span><span class="badge q">iOS · Android · Web</span></div>
-<h3>Matchday: your football, your squad, your stats</h3>
-<p>A football organisation and stats app for groups of friends who play 5&#8209;a&#8209;side up to 11&#8209;a&#8209;side. Hosts create sessions, players confirm in one tap, and the app builds balanced teams on a drag-and-drop tactical pitch. After the game it records scores and goals, runs Man of the Match votes, collects session fees and keeps career leaderboards.</p>
-<ul class="tags"><li>TypeScript</li><li>React Native</li><li>Expo</li><li>Supabase</li><li>PostgreSQL</li><li>Stripe</li></ul>
-<div class="acts"><a class="btn p" href="https://matchdayapp.org/" target="_blank" rel="noopener noreferrer">Visit matchdayapp.org <span aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/Nderon03/Matchday" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
-</div>
-<ul class="md-h">
-<li><b>One codebase, three platforms.</b> Expo and React Native with strict TypeScript, running on iOS, Android and the web.</li>
-<li><b>Rules live in the database.</b> Supabase Postgres with Row Level Security. Attendance, scoring, voting and stats run in transactional SQL functions, so the client can’t tamper with results.</li>
-<li><b>Real payments.</b> Stripe Connect lets hosts take card, Apple Pay and Google Pay for each session.</li>
-<li><b>Tested.</b> 81 unit tests and 27 database tests that run the full match journey and its security rules against the real migrations.</li>
-</ul>
-</div></article>
 </div></section>
 
 <section id="skills"><div class="wrap">

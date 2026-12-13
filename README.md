@@ -1,48 +1,42 @@
 # Nderon Beqiri | Portfolio
 
-Welcome to my personal portfolio website! This site showcases my skills, projects, and background as a Computer Science graduate and full-stack developer.
+My personal portfolio site: a single page that shows my work as a Computer Science graduate (BSc (Hons), University of Nottingham) and software developer.
 
-## About Me
+## What's on the page
 
-I am a passionate full-stack developer with a BSc (Hons) degree in Computer Science from the University of Nottingham. I enjoy building web applications, automation scripts, interactive Telegram bots, and even games. I am always eager to learn new technologies and apply them to solve real-world problems.
+| Section | What it shows |
+|---|---|
+| **Hero** | Intro, links to my CV, GitHub and LinkedIn, and headline stats |
+| **01 Matchday** | My main project: a cross-platform football organisation and stats app (Expo, React Native, TypeScript, Supabase, Stripe), with a walkthrough video and links to [matchdayapp.org](https://matchdayapp.org/) and [the repo](https://github.com/Nderon03/Matchday) |
+| **02 About** | A short bio and quick facts |
+| **03 Projects** | Connect 4 with a Minimax AI, Snake, an OpenGL scene and a PHP/MySQL movie database, each with a demo video or screenshot. Below them are my coursework reports and papers (constraint solving, hyper-heuristics, machine learning, security, databases, AI ethics), each linking to the PDF |
+| **04 Skills** | Languages, tools and interests |
+| **05 Experience** | Education and self-directed projects |
+| **Contact** | Email (with a copy button), LinkedIn and GitHub |
 
-## Features
+## How it's built
 
-- **Profile Section**  
-  Introduction with a profile picture, a brief bio, and quick access to my CV and contact information.
+Plain HTML, CSS and JavaScript, with no framework or build step.
 
-- **About Section**  
-  Details about my experience, education, and a personal statement highlighting my skills and interests.
+- `index.html`: all page content, plus Open Graph and Twitter tags so shared links show a preview card (`assets/og-image.png`)
+- `style.css`: every colour, font and radius is a variable in `:root`. Layout is CSS grid and adapts down to a 375px phone without sideways scrolling
+- `script.js`: sticky nav and mobile menu, scroll-progress bar, reveal-on-scroll, current-section highlighting, cursor spotlight on the background grid, and demo videos that play while on screen and pause when off it
+- `assets/`: demo videos, screenshots, CV and report PDFs
 
-- **Projects Section**  
-  Project showcase with video demos for each project, GitHub repository links, and academic papers related to AI and ethical AI topics.
+Motion respects `prefers-reduced-motion`, and keyboard focus is always visible.
 
-- **Skills Section**  
-  A detailed list of programming languages and technologies with proficiency ratings represented by stars.
+## Running locally
 
-- **Contact Section**  
-  Easy ways to get in touch via email or LinkedIn.
+Open `index.html` in a browser, or serve the folder:
 
-- **Responsive Design**  
-  The layout adapts smoothly to different screen sizes using CSS media queries.
-
-## Technologies Used
-
-- HTML
-- CSS (including media queries for responsiveness)  
-- JavaScript (for interactivity such as video playback and navigation)  
-
-## How to Use
-
-- **View CV**: Click the "View CV" button to open my CV PDF.  
-- **Contact Info**: Click the "Contact Info" button or navigate to the Contact section for my email and LinkedIn.  
-- **Play Project Videos**: Click on project videos to play or pause them.  
-- **Explore Projects and Papers**: Check out live demos and read academic papers related to my work.
+```bash
+python3 -m http.server
+```
 
 ## Links
 
-- [LinkedIn Profile](https://www.linkedin.com/in/nderon-beqiri-362b8831a/)  
-- [GitHub Profile](https://github.com/Nderon03)
+- [LinkedIn](https://www.linkedin.com/in/nderon-beqiri-362b8831a/)
+- [GitHub](https://github.com/Nderon03)
 
 ## License
 
