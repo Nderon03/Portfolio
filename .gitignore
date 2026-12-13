@@ -1,3 +1,6 @@
 .vs/
 .DS_Store
 Thumbs.db
+
+# local screenshots from site checks
+full2-*.png
