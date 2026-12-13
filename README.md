@@ -7,7 +7,7 @@ My personal portfolio site: a single page that shows my work as a Computer Scien
 | Section | What it shows |
 |---|---|
 | **Hero** | Intro, links to my CV, GitHub and LinkedIn, and headline stats |
-| **01 Matchday** | My main project: a cross-platform football organisation and stats app (Expo, React Native, TypeScript, Supabase, Stripe), with a walkthrough video and links to [matchdayapp.org](https://matchdayapp.org/) and [the repo](https://github.com/Nderon03/Matchday) |
+| **01 Matchday** | My main project: a cross-platform football organisation and stats app (Expo, React Native, TypeScript, Supabase, Stripe), with a walkthrough video and a link to [matchdayapp.org](https://matchdayapp.org/) |
 | **02 About** | A short bio, quick facts, and skills (languages, frameworks and tools, practices) |
 | **03 Projects** | Connect 4 with a Minimax AI, Snake, an OpenGL scene and a PHP/MySQL movie database, each with a demo video or screenshot. Below them are my coursework reports and papers (constraint solving, hyper-heuristics, machine learning, security, databases, AI ethics), each linking to the PDF. Four show at first; a button reveals the rest |
 | **04 Experience** | Matchday, CiiSec, degree and A-levels |
