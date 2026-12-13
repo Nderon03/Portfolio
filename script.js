@@ -85,7 +85,8 @@
   // Copy email
   var t = d.getElementById('toast');
   function say(m) { t.textContent = m; t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 2000); }
-  d.getElementById('cp').addEventListener('click', function () {
+  var cp = d.getElementById('cp');
+  if (cp) cp.addEventListener('click', function () {
     var m = 'beqirinderon@gmail.com';
     if (navigator.clipboard) navigator.clipboard.writeText(m).then(function () { say('Email copied'); }, function () { say('Copy failed: ' + m); });
     else say('Copy failed: ' + m);

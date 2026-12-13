@@ -13,6 +13,8 @@ My personal portfolio site: a single page that shows my work as a Computer Scien
 | **04 Experience** | Matchday, CiiSec, degree and A-levels |
 | **Contact** | Email (with a copy button), LinkedIn and GitHub |
 
+There is also a separate **[Matchday case study](https://nderon-beqiri-portfolio.netlify.app/matchday/)** page (`matchday/index.html`): the problem, how it's built, three hard problems (team balancing, payments, data privacy), testing, and what's next.
+
 ## How it's built
 
 Plain HTML, CSS and JavaScript, with no framework or build step.

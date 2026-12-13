@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matchday case study | Nderon Beqiri</title>
+<meta name="description" content="How I designed, built and tested Matchday: a football app for iOS, Android and the web with fair team balancing, Stripe payments and player stats.">
+<meta name="author" content="Nderon Beqiri">
+<meta name="theme-color" content="#0a0c10">
+<meta property="og:title" content="Matchday: a case study">
+<meta property="og:description" content="Fair teams, payments without chasing, and stats worth arguing about. How I built and tested a football app for iOS, Android and the web.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nderon-beqiri-portfolio.netlify.app/matchday/">
+<meta property="og:image" content="https://nderon-beqiri-portfolio.netlify.app/assets/case/og-matchday.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matchday case study by Nderon Beqiri">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Matchday: a case study">
+<meta name="twitter:description" content="Fair teams, payments without chasing, and stats worth arguing about. How I built and tested a football app for iOS, Android and the web.">
+<meta name="twitter:image" content="https://nderon-beqiri-portfolio.netlify.app/assets/case/og-matchday.png">
+<link rel="canonical" href="https://nderon-beqiri-portfolio.netlify.app/matchday/">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<style>
+.cs .sh span{white-space:nowrap}
+.cs .box{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--surf)}
+.cs-hero{padding:56px 0 32px}
+.cs-hero h1{max-width:18ch}
+.cs-hero .lead{max-width:60ch}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 32px}
+.meta div{background:var(--surf);padding:16px 20px}
+.meta span{display:block;font:500 12px/1.4 var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.meta b{font-weight:600;font-size:15px}
+.cs-vid{max-width:1072px}
+.cs section{padding:72px 0}
+.cs .sh{margin-bottom:28px}
+.prose{max-width:68ch}
+.prose p{margin:0 0 16px;color:var(--mut)}
+.prose p b,.prose li b{color:var(--tx);font-weight:600}
+.prose ul{margin:0 0 16px;padding-left:20px;color:var(--mut)}
+.prose li{margin-bottom:8px}
+.goals{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.goals .box h3{font-size:16px;margin:0 0 6px}
+.goals .box p{margin:0;color:var(--mut);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.cards figure{margin:0}
+.cards img{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--mut);margin-top:10px}
+.arch{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:28px 0 32px}
+.arch .box{padding:18px}
+.arch .box h3{font-size:16px;margin:0 0 2px}
+.arch .box .k{font:500 12px var(--mono);color:var(--ac);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+.arch .box p{margin:0;font-size:14px;color:var(--mut)}
+.arch .ar{display:grid;place-items:center;color:var(--ac);font-size:20px}
+.prob{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:start;padding:40px 0;border-top:1px solid var(--line)}
+.prob:first-of-type{border-top:0;padding-top:8px}
+.prob h3{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 20px}
+.step{margin:0 0 18px}
+.step span{display:block;font:500 12px var(--mono);color:var(--ac);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.step p{margin:0;color:var(--mut)}
+.step p+p{margin-top:10px}
+.step b{color:var(--tx);font-weight:600}
+.vis{position:sticky;top:88px}
+.vis img{width:100%;max-width:360px;height:auto;display:block;margin:0 auto;border-radius:var(--r);border:1px solid var(--line)}
+.flow{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surf)}
+.flow li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+.flow li:last-child{border:0}
+.flow i{font-style:normal;font:600 12px/24px var(--mono);width:24px;height:24px;border-radius:50%;border:1px solid var(--ac);color:var(--ac);text-align:center}
+.flow b{display:block;color:var(--tx);font-weight:600;font-size:15px}
+.flow .alt i{border-color:var(--dim);color:var(--mut)}
+.guard{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.guard li{border:1px solid var(--line);border-radius:var(--r-s);background:var(--surf);padding:12px 16px;font-size:14px;color:var(--mut);display:flex;gap:10px}
+.guard li::before{content:"✓";color:var(--ac);font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.nums .box b{display:block;font-size:2rem;letter-spacing:-.03em;line-height:1.1}
+.nums .box span{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.two .box h3{font-size:17px;margin:0 0 12px}
+.two .box ul{margin:0;padding-left:18px;color:var(--mut)}
+.two .box li{margin-bottom:8px}
+.end{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+@media(max-width:900px){.arch{grid-template-columns:1fr}.arch .ar{transform:rotate(90deg);padding:2px 0}.prob{grid-template-columns:1fr;gap:28px}.vis{position:static}.goals,.nums{grid-template-columns:1fr 1fr}.meta{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.cs section{padding:56px 0}.cs-hero{padding:32px 0 24px}.cards,.two{grid-template-columns:1fr}.cards{max-width:420px}.nums .box b{font-size:1.6rem}}
+@media(max-width:380px){.goals,.nums{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div><div id="grid" aria-hidden="true"></div>
+<header class="nav" id="nav"><div class="wrap">
+<a class="logo" href="/">nderon<b>.</b>dev</a>
+<button class="burger" id="bg" aria-label="Toggle menu" aria-expanded="false" aria-controls="lk"><span></span><span></span><span></span></button>
+<ul class="links" id="lk">
+<li><a href="/">← Portfolio</a></li><li><a href="#problem">Problem</a></li><li><a href="#build">Build</a></li><li><a href="#challenges">Challenges</a></li><li><a href="#testing">Testing</a></li><li><a href="#next">Next</a></li>
+<li><a class="cvl" href="/assets/CV_Nderon_Beqiri.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a></li>
+</ul></div></header>
+<main class="cs">
+<div class="cs-hero" id="top"><div class="wrap">
+<p class="eyebrow">Case study · Matchday</p>
+<h1>Weekly football, <em>finally organised</em>.</h1>
+<p class="lead">Matchday is a football app for groups who play every week. It builds fair teams, takes payments so nobody has to chase anyone, and keeps the stats and ratings everyone wants to argue about. I designed, built and tested it on my own.</p>
+<div class="meta">
+<div><span>Role</span><b>Founder &amp; developer</b></div>
+<div><span>Started</span><b>November 2026</b></div>
+<div><span>Platforms</span><b>iOS · Android · Web</b></div>
+<div><span>Status</span><b>Testing on Google Play</b></div>
+</div>
+<div class="cta" style="margin:0"><a class="btn p" href="https://matchdayapp.org/" target="_blank" rel="noopener noreferrer">Visit matchdayapp.org <span aria-hidden="true">↗</span></a><a class="btn" href="/#matchday">Back to portfolio</a></div>
+</div></div>
+
+<div class="wrap"><div class="card cs-vid rv"><div class="thumb"><video muted loop playsinline preload="none" poster="/assets/matchday-poster.jpg" aria-label="Matchday app promo: home countdown, balancing and swapping teams, the player card levelling up to Hall of Fame, dream team and payments"><source src="/assets/matchday.mp4" type="video/mp4"></video><button class="pp" type="button" aria-label="Play or pause Matchday video">▶</button></div></div></div>
+
+<section id="problem"><div class="wrap">
+<div class="sh rv"><span>01 /</span><h2>The problem<i>()</i></h2></div>
+<div class="prose rv">
+<p>Most weekly games are run from a group chat. Someone counts who’s in, the teams get picked on the night and end up lopsided, one person pays for the pitch and spends the week chasing everyone for money, and nothing remembers who actually played well.</p>
+<p>I wanted one app that fixes all of that, so the game is the only thing anyone has to think about.</p>
+</div>
+<div class="goals">
+<div class="box rv"><h3>Fairer teams</h3><p>Balanced from how people actually play, not who picks first.</p></div>
+<div class="box rv" style="--d:.06s"><h3>Easy payments</h3><p>Pay in the app, so the organiser never chases anyone.</p></div>
+<div class="box rv" style="--d:.12s"><h3>More people to play with</h3><p>Play with friends, or find a nearby game with strangers.</p></div>
+<div class="box rv" style="--d:.18s"><h3>Stats worth talking about</h3><p>Ratings, goals, awards and player cards to compare with mates.</p></div>
+</div>
+</div></section>
+
+<section id="build"><div class="wrap">
+<div class="sh rv"><span>02 /</span><h2>What I built<i>()</i></h2></div>
+<div class="prose rv">
+<p>A host creates a group and its weekly sessions. Players confirm in one tap, with a waiting list and guests handled for them. On the day the app suggests balanced teams on a tactical pitch the host can adjust. Afterwards it records the score, goals and assists, runs Man of the Match votes and player ratings, and collects the money.</p>
+<p>Every game feeds a <b>player card</b> that levels up with medals, from a plain card to Bronze, Silver, Gold, Platinum, Diamond and finally an animated Hall of Fame card. There are also seasons, a Team of the Month, leaderboards, a weekly recap and a calendar feed.</p>
+</div>
+<div class="cards">
+<figure class="rv"><img src="/assets/case/card-base.jpg" width="480" height="454" loading="lazy" alt="A new player's card: 6.4 rating, 14 matches, 5 goals"><figcaption>Starting out: a plain card</figcaption></figure>
+<figure class="rv" style="--d:.06s"><img src="/assets/case/card-gold.jpg" width="480" height="454" loading="lazy" alt="A Gold player card: 7.2 rating, 96 matches, 61 goals"><figcaption>Gold, from medal points</figcaption></figure>
+<figure class="rv" style="--d:.12s"><img src="/assets/case/card-hof.jpg" width="480" height="454" loading="lazy" alt="A Hall of Fame player card: 8.7 rating, 254 matches, 168 goals"><figcaption>Hall of Fame, the top tier</figcaption></figure>
+</div>
+
+<h3 class="rv" style="margin:56px 0 0;font-size:1.3rem">How it fits together</h3>
+<div class="arch">
+<div class="box rv"><p class="k">App</p><h3>Expo · React Native</h3><p>Strict TypeScript. One codebase for iOS, Android and the web, with updates shipped over the air.</p></div>
+<div class="ar" aria-hidden="true">→</div>
+<div class="box rv" style="--d:.06s"><p class="k">Database</p><h3>Supabase · Postgres</h3><p>Row-level security on the data. Game rules run as SQL functions, and scheduled jobs handle reminders and deadlines.</p></div>
+<div class="ar" aria-hidden="true">→</div>
+<div class="box rv" style="--d:.12s"><p class="k">Server</p><h3>Edge functions</h3><p>Payments, Stripe webhooks, push notifications and email.</p></div>
+<div class="ar" aria-hidden="true">→</div>
+<div class="box rv" style="--d:.18s"><p class="k">Payments</p><h3>Stripe Connect</h3><p>Stripe-hosted checkout. Money goes straight to each host’s own account.</p></div>
+</div>
+<div class="prose rv"><p>The key decision was to keep the <b>rules in the database</b>, not the app. Anything that matters, like results, stats, votes and payments, can only change through server-side functions that check who is asking. The app just displays what it’s allowed to see.</p></div>
+</div></section>
+
+<section id="challenges"><div class="wrap">
+<div class="sh rv"><span>03 /</span><h2>Three hard problems<i>()</i></h2></div>
+
+<div class="prob">
+<div class="rv">
+<h3>1. Making teams genuinely fair</h3>
+<div class="step"><span>The problem</span><p>Picked teams are lopsided and random teams are worse. Goalkeepers, positions and playing with the same people every week all matter too, and a new player has no history at all.</p></div>
+<div class="step"><span>What I did</span><p>Each player gets an <b>expected strength</b>: their rating in that group, blended 70/30 with recent form. New players are pulled towards a neutral 6.0 until they’ve played a few games, so one great night doesn’t make someone overrated.</p>
+<p>For up to 16 outfield players the app <b>checks every possible split</b> and scores each one on the strength gap, position balance and how often people were teammates recently, so the teams stay fair but mixed up. Bigger squads use a draft followed by improving swaps. If only one side has a keeper, the other side gets a slightly stronger squad and an extra defender.</p></div>
+<div class="step"><span>The result</span><p>Teams in one tap, with the expected strength of each side shown (32.8 vs 32.5 here). The host always has the final say and can swap any two players with a tap.</p></div>
+</div>
+<div class="vis rv" style="--d:.1s"><img src="/assets/case/lineup.jpg" width="520" height="1000" loading="lazy" alt="Line-up screen showing two balanced teams of five on a pitch, with expected strength 32.8 vs 32.5"></div>
+</div>
+
+<div class="prob">
+<div class="rv">
+<h3>2. Payments without holding anyone’s money</h3>
+<div class="step"><span>The problem</span><p>Organisers pay for the pitch up front and then chase people. Charging everyone in advance is unfair if the game doesn’t happen, and I didn’t want Matchday to hold customer money or card details.</p></div>
+<div class="step"><span>What I did</span><p>Each host gets their own <b>Stripe Connect</b> account, so money goes straight to them. Checkout is hosted by Stripe, so no card data ever touches Matchday, and it works the same on iOS, Android and the web.</p>
+<p>When paying up front, the card is <b>held, not charged</b>. After kick-off the host confirms who turned up: those players are charged and anyone absent is released. If the host never confirms, every hold is released automatically after 24 hours. Groups can choose to pay after the game instead.</p></div>
+<div class="step"><span>The result</span><p>Card, Apple Pay and Google Pay, with the small booking fee worked out so the host receives exactly the advertised price. It also handles guests, refunds, optional late fines and “settle up before you play”. 11 end-to-end tests run the real payment code against a fake Stripe.</p></div>
+</div>
+<div class="vis rv" style="--d:.1s">
+<ol class="flow" aria-label="How an upfront payment works">
+<li><i>1</i><div><b>Player pays to join</b>The card is authorised, not charged.</div></li>
+<li><i>2</i><div><b>Game kicks off</b>The money is held by Stripe, not Matchday.</div></li>
+<li><i>3</i><div><b>Host confirms who played</b>Players who turned up are charged.</div></li>
+<li><i>4</i><div><b>Absent players</b>Their hold is released. They pay nothing.</div></li>
+<li class="alt"><i>!</i><div><b>Host forgets?</b>Every hold is released after 24 hours.</div></li>
+</ol>
+</div>
+</div>
+
+<div class="prob">
+<div class="rv">
+<h3>3. Keeping stats honest and data private</h3>
+<div class="step"><span>The problem</span><p>People care about their stats, so the app has to assume someone will try to cheat. Groups also need to stay private from each other, and some players want their stats hidden.</p></div>
+<div class="step"><span>What I did</span><p>Every request is checked in the database itself. <b>Row-level security</b> means each person can only see what their groups and privacy settings allow. Results, stats, votes and payments can only change through server-side functions that check permissions, and every change to official results is recorded in an audit log that can’t be edited.</p></div>
+<div class="step"><span>The result</span><p><b>141 database tests</b> try to break these rules against the real database on every change. Some of what they check is listed here.</p></div>
+</div>
+<div class="vis rv" style="--d:.1s">
+<ul class="guard" aria-label="Examples of what the database tests check">
+<li>Players can’t vote for themselves, vote twice or vote after the deadline</li>
+<li>Players can’t edit official results or their own stats</li>
+<li>Nobody can mark themselves as paid</li>
+<li>Goals plus assists can’t exceed the team’s goals</li>
+<li>Private profiles hide stats from non-friends</li>
+<li>Blocked users can’t see or contact each other</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="testing"><div class="wrap">
+<div class="sh rv"><span>04 /</span><h2>How it’s tested<i>()</i></h2></div>
+<div class="prose rv"><p>Every change runs the full suite automatically in GitHub Actions before it can ship: type checks, linting, every test below, and a build of the website.</p></div>
+<div class="nums">
+<div class="box rv"><b>307</b><span>Unit tests for the core logic: team balancing, fees, ratings, medals and stats</span></div>
+<div class="box rv" style="--d:.06s"><b>141</b><span>Database tests covering the security rules and a full match journey</span></div>
+<div class="box rv" style="--d:.12s"><b>11</b><span>End-to-end payment tests against a fake Stripe</span></div>
+<div class="box rv" style="--d:.18s"><b>5</b><span>Screen sizes every page is checked at, in light and dark mode</span></div>
+</div>
+<div class="prose rv"><p>There are also automated checks that every screen copes with missing or empty data, and an accessibility sweep. Beyond the automated tests, the app is in testing on Google Play with real players.</p></div>
+</div></section>
+
+<section id="next"><div class="wrap">
+<div class="sh rv"><span>05 /</span><h2>What’s next<i>()</i></h2></div>
+<div class="two">
+<div class="box rv"><h3>Next steps</h3><ul>
+<li>Move from Google Play testing to a public launch on Android</li>
+<li>Switch payments from Stripe’s test mode to live</li>
+<li>Release on the App Store for iPhone</li>
+<li>Get more groups playing and learn from how they use it</li>
+</ul></div>
+<div class="box rv" style="--d:.06s"><h3>What I learned</h3><ul>
+<li><b>Testing is what lets you move fast.</b> With hundreds of tests running on every change, I can add features without worrying about breaking what already works.</li>
+<li><b>Test with other people, not just yourself.</b> Real players use the app in ways you never planned for, and they find the things automated tests can’t.</li>
+<li><b>Put the rules where they can’t be bypassed.</b> Keeping them in the database made the app simpler and much harder to cheat.</li>
+</ul></div>
+</div>
+<div class="end rv"><a class="btn p" href="https://matchdayapp.org/" target="_blank" rel="noopener noreferrer">Try Matchday <span aria-hidden="true">↗</span></a><a class="btn" href="/#projects">See my other projects</a><a class="btn" href="/#contact">Get in touch</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Nderon Beqiri</span><a href="#top">Back to top ↑</a></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/script.js"></script>
+</body>
+</html>
